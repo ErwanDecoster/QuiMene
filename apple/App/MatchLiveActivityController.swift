@@ -7,9 +7,10 @@ import os
 
 /// Live Activity : point d'entrée unique pour les trois écrans de saisie (`LiveMatchModel`,
 /// `YamsSheetModel`, `BeloteRoundModel`), qui partagent tous la même forme
-/// `state`/`definition`/`rules` (doc « point d'aiguillage unique », `MatchPlayView`). Un
-/// dictionnaire par clé d'activité plutôt qu'un singleton simple : rien n'empêche en théorie deux
-/// parties d'être à l'écran l'une après l'autre dans la même session.
+/// `state`/`definition`/`rules` (doc « point d'aiguillage unique », `MatchPlayView`). Une seule
+/// carte à la fois sur l'écran verrouillé : celle de la dernière partie mise à jour
+/// (`endActivities(otherThan:)`). Le dictionnaire par clé d'activité n'a donc qu'une entrée en
+/// dehors d'un changement de partie.
 ///
 /// Un `Activity.update` local ne peut s'exécuter que pendant que l'app tourne, or l'OS suspend le
 /// processus peu après une mise en arrière-plan — l'écran verrouillé d'un appareil en
@@ -111,25 +112,31 @@ enum MatchLiveActivityController {
         adopt(existing, key: key)
       }
 
-      if let found = activities[key] {
-        nonisolated(unsafe) let activity = found
-        await activity.update(ActivityContent(state: content, staleDate: nil))
-      } else {
+      // Demandée avant le moindre `await` : un autre `refresh` de la même clé, exécuté pendant une
+      // suspension, ne doit pas pouvoir en demander une seconde.
+      let tracked = activities[key]
+      if tracked == nil {
         // `Activity.request` échoue si les Live Activities sont refusées dans les réglages système,
         // ou si le budget d'activités simultanées est épuisé — la partie reste jouable sans, seul
         // l'écran verrouillé n'affiche rien de plus.
-        let activity: Activity<MatchActivityAttributes>
         do {
-          activity = try Activity.request(
+          let requested = try Activity.request(
             attributes: MatchActivityAttributes(activityKey: key),
             content: ActivityContent(state: content, staleDate: nil),
             pushType: .token
           )
+          adopt(requested, key: key)
         } catch {
           logger.error("Activity.request FAILED: \(error, privacy: .public)")
-          return
         }
-        adopt(activity, key: key)
+      }
+
+      await endActivities(otherThan: key)
+      guard activities[key] != nil else { return }
+
+      if let tracked {
+        nonisolated(unsafe) let activity = tracked
+        await activity.update(ActivityContent(state: content, staleDate: nil))
       }
 
       if isAuthoritative {
@@ -165,7 +172,30 @@ enum MatchLiveActivityController {
 
   private static func existingActivity(forKey key: String) -> Activity<MatchActivityAttributes>? {
     Activity<MatchActivityAttributes>.activities.first {
-      $0.attributes.activityKey == key && $0.activityState == .active
+      $0.attributes.activityKey == key && isDisplayed($0)
+    }
+  }
+
+  /// `.stale` compte aussi (`markStale`) : la carte est toujours à l'écran, et `update` la remet à
+  /// jour. L'ignorer faisait demander une seconde carte à côté d'elle.
+  private static func isDisplayed(_ activity: Activity<MatchActivityAttributes>) -> Bool {
+    activity.activityState == .active || activity.activityState == .stale
+  }
+
+  /// Un seul écran de saisie à la fois sur cet appareil : l'écran verrouillé n'affiche que la
+  /// partie en cours. Sans ça, une même partie s'y dédoublait dès que sa clé changeait en route
+  /// (rattachée à une session de partage déjà ouverte, ou détachée à l'arrêt du partage), et une
+  /// partie laissée en cours pour en lancer une autre restait affichée à côté de la nouvelle.
+  private static func endActivities(otherThan key: String) async {
+    let keptID = activities[key]?.id
+    for otherKey in activities.keys.filter({ $0 != key }) {
+      pushTokenTasks.removeValue(forKey: otherKey)?.cancel()
+      activities[otherKey] = nil
+      keysByMatchID = keysByMatchID.filter { $0.value != otherKey }
+    }
+    for found in Activity<MatchActivityAttributes>.activities where found.id != keptID {
+      nonisolated(unsafe) let activity = found
+      await activity.end(nil, dismissalPolicy: .immediate)
     }
   }
 
@@ -175,17 +205,16 @@ enum MatchLiveActivityController {
   /// les autres ; la reprise d'une session partagée en recrée une au premier événement reçu.
   static func reconcileOnLaunch(isMatchInProgress: @escaping (UUID) -> Bool) {
     Task { @MainActor in
-      let tracked = Set(activities.values.map(\.id))
-      var kept: Set<String> = []
-      for found in Activity<MatchActivityAttributes>.activities where !tracked.contains(found.id) {
+      for found in Activity<MatchActivityAttributes>.activities {
         nonisolated(unsafe) let activity = found
+        // Relu à chaque tour plutôt que figé avant la boucle : pendant un `end` ci-dessous, une
+        // partie rouverte a pu reprendre cette activité via `refresh` — la terminer ici effacerait
+        // la carte de la partie en cours.
+        guard !activities.values.contains(where: { $0.id == activity.id }) else { continue }
         let key = activity.attributes.activityKey
         let isSoloInProgress =
           key.hasPrefix("match:") && isMatchInProgress(activity.content.state.matchID)
-        if isSoloInProgress, activity.activityState == .active, !kept.contains(key),
-          activities[key] == nil
-        {
-          kept.insert(key)
+        if isSoloInProgress, isDisplayed(activity), activities.isEmpty {
           adopt(activity, key: key)
         } else {
           await activity.end(nil, dismissalPolicy: .immediate)

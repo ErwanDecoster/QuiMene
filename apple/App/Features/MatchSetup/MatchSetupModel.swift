@@ -22,6 +22,9 @@ final class MatchSetupModel {
   private let repository: MatchRepository
 
   static let defaultTeamIDs = ["A", "B"]
+  /// Un joueur créé il y a moins de 15 minutes est toujours présélectionné : on le crée juste
+  /// avant de jouer avec lui, pas pour aller l'ajouter ensuite à la main.
+  static let justCreatedWindow: TimeInterval = 15 * 60
 
   var canStart: Bool {
     let countOK =
@@ -39,7 +42,10 @@ final class MatchSetupModel {
     return !counts.isEmpty && counts.values.allSatisfy { $0 == teams.size }
   }
 
-  init(definition: GameDefinition, availablePlayers: [PlayerRecord], context: ModelContext) {
+  init(
+    definition: GameDefinition, availablePlayers: [PlayerRecord], context: ModelContext,
+    now: Date = .now
+  ) {
     self.definition = definition
     self.repository = MatchRepository(context: context)
     let counts = (try? repository.participationCounts()) ?? [:]
@@ -69,15 +75,47 @@ final class MatchSetupModel {
     let recentPlayersForThisGame =
       ((try? repository.mostRecentParticipants(forGameID: definition.id)) ?? [])
       .filter { last in availablePlayers.contains { $0.id == last.id } }
+    let usual: [PlayerRecord]
     if !recentPlayersForThisGame.isEmpty {
-      selectedPlayers = recentPlayersForThisGame
+      usual = recentPlayersForThisGame
     } else {
       let mostRecentlyCreated = availablePlayers.sorted { $0.createdAt > $1.createdAt }
-      selectedPlayers = Array(mostRecentlyCreated.prefix(definition.players.max))
+      usual = Array(mostRecentlyCreated.prefix(definition.players.max))
     }
+    selectedPlayers = Self.addingJustCreated(
+      from: availablePlayers, to: usual, maxPlayers: definition.players.max, now: now)
     if definition.players.teams != nil {
       reassignTeamsAlternating()
     }
+  }
+
+  /// Ajoute à la présélection habituelle les joueurs tout juste créés (`justCreatedWindow`), à la
+  /// suite des habitués, dans leur ordre de création. Table pleine : ce sont eux qui gardent leur
+  /// place, aux dépens des derniers habitués — décocher un habitué absent est un geste attendu,
+  /// aller chercher un nouveau venu qu'on vient de créer ne l'est pas.
+  private static func addingJustCreated(
+    from availablePlayers: [PlayerRecord], to usual: [PlayerRecord], maxPlayers: Int, now: Date
+  ) -> [PlayerRecord] {
+    let justCreated =
+      availablePlayers
+      .filter { now.timeIntervalSince($0.createdAt) < justCreatedWindow }
+      .sorted { $0.createdAt > $1.createdAt }
+      .prefix(maxPlayers)
+    let justCreatedIDs = Set(justCreated.map(\.id))
+    var seatsForOthers = maxPlayers - justCreated.count
+    var selection: [PlayerRecord] = []
+    for player in usual {
+      if justCreatedIDs.contains(player.id) {
+        selection.append(player)
+      } else if seatsForOthers > 0 {
+        selection.append(player)
+        seatsForOthers -= 1
+      }
+    }
+    for player in justCreated.reversed() where !selection.contains(where: { $0.id == player.id }) {
+      selection.append(player)
+    }
+    return selection
   }
 
   /// Texte d'aide de la variante, tel que déclaré dans le JSON du jeu.

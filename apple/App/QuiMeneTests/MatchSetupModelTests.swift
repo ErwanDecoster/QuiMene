@@ -1,4 +1,5 @@
 import Domain
+import Foundation
 import Store
 import SwiftData
 import Testing
@@ -23,11 +24,13 @@ struct MatchSetupModelTests {
     return try ModelContainer(for: schema, configurations: [config])
   }
 
-  private func makePlayers(_ names: [String], in context: ModelContext) -> [PlayerRecord] {
+  private func makePlayers(
+    _ names: [String], in context: ModelContext, createdAt: Date = Date()
+  ) -> [PlayerRecord] {
     names.enumerated().map { index, name in
       let player = PlayerRecord(
         nickname: name, avatarKind: "symbol", avatarValue: "hare.fill",
-        paletteID: String(index + 1))
+        paletteID: String(index + 1), createdAt: createdAt)
       context.insert(player)
       return player
     }
@@ -46,6 +49,19 @@ struct MatchSetupModelTests {
       engine: "generic.sum.v1",
       end: .init(conditions: [.init(type: .roundLimit, value: 100)])
     )
+  }
+
+  /// Une partie terminée de `dummy` avec ces joueurs : ce sont ensuite les habitués du jeu.
+  private func recordEndedMatch(with players: [PlayerRecord], in context: ModelContext) throws {
+    let seeds = players.map {
+      MatchRepository.ParticipantSeed(
+        player: $0, nickname: $0.nickname, avatarKind: $0.avatarKind,
+        avatarValue: $0.avatarValue, paletteID: $0.paletteID)
+    }
+    let match = try MatchRepository(context: context).createMatch(
+      gameID: "dummy", rulesVersion: 1, variants: VariantSelection(), seeds: seeds)
+    match.statusRaw = MatchStatus.ended.rawValue
+    try context.save()
   }
 
   @Test("canStart est faux sous le minimum de joueurs, vrai dans les bornes")
@@ -124,6 +140,45 @@ struct MatchSetupModelTests {
       #expect(match.gameID == "dummy")
       #expect(match.participants.count == 2)
       #expect(Set(match.participants.map(\.nicknameSnapshot)) == ["Alice", "Bob"])
+    }
+  }
+
+  @Test("un joueur créé il y a moins de 15 minutes s'ajoute aux habitués du jeu")
+  func justCreatedPlayersArePreselected() throws {
+    let container = try makeContainer()
+    try withExtendedLifetime(container) {
+      let context = container.mainContext
+      let now = Date()
+      let regulars = makePlayers(
+        ["Alice", "Bob", "Chloé"], in: context, createdAt: now.addingTimeInterval(-86_400))
+      let newcomer = makePlayers(["David"], in: context, createdAt: now.addingTimeInterval(-120))
+      let older = makePlayers(["Émile"], in: context, createdAt: now.addingTimeInterval(-20 * 60))
+      try recordEndedMatch(with: regulars, in: context)
+
+      let model = MatchSetupModel(
+        definition: makeDefinition(min: 2, max: 6),
+        availablePlayers: regulars + newcomer + older, context: context, now: now)
+
+      #expect(model.selectedPlayers.map(\.nickname) == ["Alice", "Bob", "Chloé", "David"])
+    }
+  }
+
+  @Test("table pleine : le joueur tout juste créé garde sa place, aux dépens du dernier habitué")
+  func justCreatedPlayersWinWhenTableIsFull() throws {
+    let container = try makeContainer()
+    try withExtendedLifetime(container) {
+      let context = container.mainContext
+      let now = Date()
+      let regulars = makePlayers(
+        ["Alice", "Bob", "Chloé"], in: context, createdAt: now.addingTimeInterval(-86_400))
+      let newcomer = makePlayers(["David"], in: context, createdAt: now.addingTimeInterval(-60))
+      try recordEndedMatch(with: regulars, in: context)
+
+      let model = MatchSetupModel(
+        definition: makeDefinition(min: 2, max: 3),
+        availablePlayers: regulars + newcomer, context: context, now: now)
+
+      #expect(model.selectedPlayers.map(\.nickname) == ["Alice", "Bob", "David"])
     }
   }
 }
