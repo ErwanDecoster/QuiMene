@@ -20,6 +20,8 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Help
 import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Mail
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -41,6 +43,7 @@ private val gameIconsByID: Map<String, ImageVector> =
     mapOf(
         "belote" to Icons.Filled.Diamond, // suit.club.fill — pas d'icône de couleur de carte côté Material.
         "cornhole" to Icons.Filled.GpsFixed, // circle.grid.cross.fill
+        "exploding-kittens" to Icons.Filled.LocalFireDepartment, // flame.fill
         "flip7" to Icons.Filled.Filter7, // 7.circle.fill
         "jeu-libre" to Icons.Filled.EditNote, // square.and.pencil
         "molkky" to Icons.Filled.Adjust, // target
@@ -51,6 +54,7 @@ private val gameIconsByID: Map<String, ImageVector> =
         "rami" to Icons.Filled.Layers, // rectangle.stack.fill
         "rummikub" to Icons.Filled.GridView, // square.stack.3d.up.fill
         "scrabble" to Icons.Filled.Abc, // textformat.abc
+        "secret-hitler" to Icons.Filled.Mail, // envelope.fill
         "six-qui-prend" to Icons.Filled.Filter6, // 6.circle.fill
         "skyjo" to Icons.Filled.GridOn, // square.grid.3x3.fill
         "tarot" to Icons.Filled.Extension, // suit.spade.fill — pas d'icône de couleur de carte côté Material.

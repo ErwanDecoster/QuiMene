@@ -6,17 +6,17 @@ import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 
 /**
- * Critère "Fini quand" de l'étape B (docs/11-portage-android.md) : les 20 définitions chargent
+ * Critère "Fini quand" de l'étape B (docs/11-portage-android.md) : les 22 définitions chargent
  * sans exception, et la table moteur→ID est exhaustive — ce test échouerait si un JSON de
  * `spec/games/` référençait un moteur absent de la table (`GameCatalogError.UnknownEngine`,
  * levée par le constructeur de `GameCatalog`), miroir du test Swift équivalent.
  */
 class GameCatalogEmbeddedTest {
     @Test
-    fun `loads all 20 game definitions from spec games without throwing`() {
+    fun `loads all 22 game definitions from spec games without throwing`() {
         val catalog = GameCatalogEmbedded.embedded
 
-        catalog.allGames shouldHaveSize 20
+        catalog.allGames shouldHaveSize 22
     }
 
     @Test
@@ -44,9 +44,9 @@ class GameCatalogEmbeddedTest {
     }
 
     @Test
-    fun `fourteen games use the generic sum engine`() {
+    fun `sixteen games use the generic sum engine`() {
         val catalog = GameCatalogEmbedded.embedded
 
-        catalog.allGames.count { it.engine == "generic.sum.v1" } shouldBe 14
+        catalog.allGames.count { it.engine == "generic.sum.v1" } shouldBe 16
     }
 }

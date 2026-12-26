@@ -33,7 +33,7 @@ const features = [
       <h1 class="title" set:html={site.name.replace(' ', '&nbsp;')} />
       <p class="lead">Le score de la partie, sans papier ni calcul.</p>
       <p class="muted">
-        Saisir chaque manche, laisser les règles compter, voir d’un coup d’œil qui mène. Pour 20 jeux
+        Saisir chaque manche, laisser les règles compter, voir d’un coup d’œil qui mène. Pour 22 jeux
         de société, sur iPhone et iPad.
       </p>
       <div class="cta">
@@ -95,7 +95,7 @@ const features = [
   </section>
 
   <section class="container section" aria-labelledby="games-title">
-    <h2 id="games-title">20 jeux, règles comprises</h2>
+    <h2 id="games-title">22 jeux, règles comprises</h2>
     <ul class="chips">
       {games.map((g) => <li class="chip" set:html={g.replace(' ', '&nbsp;')} />)}
     </ul>

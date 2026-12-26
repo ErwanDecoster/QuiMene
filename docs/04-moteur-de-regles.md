@@ -11,7 +11,7 @@ Les jeux de société se répartissent en deux familles très inégales :
 - **Quelques-uns ont une arithmétique propre** : le doublement de Skyjo, le bonus de 35 du Yams, la
   formule du Tarot, l'annonce du Wizard, le retour à 25 du Mölkky.
 
-Écrire une classe par jeu pour les jeux simples reviendrait à écrire quatorze fois le même
+Écrire une classe par jeu pour les jeux simples reviendrait à écrire seize fois le même
 code. Tout décrire en JSON échouerait sur les autres — un moteur de règles générique
 suffisamment expressif pour encoder le Tarot devient un langage de programmation mal conçu
 ([ADR-0003](13-decisions-adr.md)).
@@ -24,7 +24,7 @@ suffisamment expressif pour encoder le Tarot devient un langage de programmation
 │  identité, joueurs, sens du score, contraintes de saisie,      │
 │  conditions de fin, départages, variantes                      │
 │  ▸ partagée mot pour mot avec Android                          │
-│  ▸ suffisante seule pour 14 des 20 jeux du catalogue           │
+│  ▸ suffisante seule pour 16 des 22 jeux du catalogue           │
 └──────────────────────────┬─────────────────────────────────────┘
                            │  "engine": "skyjo.v1"
                            ▼

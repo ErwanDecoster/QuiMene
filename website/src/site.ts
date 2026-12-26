@@ -13,9 +13,9 @@ export const site = {
   privacyUpdated: { fr: '28 septembre 2026', en: 'September 28, 2026' },
 };
 
-/** Les 20 jeux du catalogue (`spec/games`), dans l'ordre alphabétique. */
+/** Les 22 jeux du catalogue (`spec/games`), dans l'ordre alphabétique. */
 export const games = [
-  'Belote', '6 qui prend', 'Cornhole', 'Flip 7', 'Jeu libre', 'Mölkky', 'Odin', 'Pétanque',
-  'Pictionary', 'Qwixx', 'Rami', 'Rummikub', 'Scrabble', 'Skyjo', 'Tarot', 'Time’s Up !',
+  'Belote', '6 qui prend', 'Cornhole', 'Exploding Kittens', 'Flip 7', 'Jeu libre', 'Mölkky', 'Odin', 'Pétanque',
+  'Pictionary', 'Qwixx', 'Rami', 'Rummikub', 'Scrabble', 'Secret Hitler', 'Skyjo', 'Tarot', 'Time’s Up !',
   'Triominos', 'Trivial Pursuit', 'Wizard', 'Yams',
 ];

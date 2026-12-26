@@ -1,6 +1,6 @@
 # 05 — Catalogue de jeux
 
-20 jeux, définis dans `spec/games/`. Chaque définition précise ce dont le moteur a besoin : sens
+22 jeux, définis dans `spec/games/`. Chaque définition précise ce dont le moteur a besoin : sens
 du score, forme de la saisie, condition de fin, départage, variantes. Noms, descriptions et
 libellés y sont traduits dans les cinq langues de l'app.
 
@@ -10,6 +10,7 @@ libellés y sont traduits dans les cinq langues de l'app.
 |---|---|---|---|---|---|
 | **Belote** | 4 (2 équipes) | le plus haut gagne | points de l'équipe preneuse + capot, belote-rebelote | une équipe ≥ 1000 (501, 2000) | `belote.v1` |
 | **Cornhole** | 2–4 | le plus haut gagne | entier 0–12 | un joueur ≥ 21 | `generic.sum.v1` |
+| **Exploding Kittens** | 2–10 | le plus haut gagne | entier 0–1 (victoire) | un joueur à 3 victoires (1, 5) | `generic.sum.v1` |
 | **Flip 7** | 2–12 | le plus haut gagne | entier | un joueur ≥ 200 (150, 250) | `generic.sum.v1` |
 | **Jeu libre** | 1–12 | le plus haut gagne | entier, négatifs admis | arrêt manuel | `generic.sum.v1` |
 | **Mölkky** | 2–8 | atteindre 50 exactement | entier 0–12 | un joueur à 50, ou un seul joueur en lice | `molkky.v1` |
@@ -20,6 +21,7 @@ libellés y sont traduits dans les cinq langues de l'app.
 | **Rami** | 2–8 | le plus bas gagne | entier 0–150 (pénalités) | un joueur ≥ 251 (100, 500) | `generic.sum.v1` |
 | **Rummikub** | 2–6 | le plus haut gagne | entier, négatifs admis | arrêt manuel | `generic.sum.v1` |
 | **Scrabble** | 2–4 | le plus haut gagne | entier | arrêt manuel | `generic.sum.v1` |
+| **Secret Hitler** | 5–10 | le plus haut gagne | entier 0–1 (victoire du camp) | un joueur à 3 victoires (1, 5) | `generic.sum.v1` |
 | **6 qui prend** | 2–10 | le plus bas gagne | entier (têtes de bœuf) | un joueur ≥ 66 | `generic.sum.v1` |
 | **Skyjo** | 2–8 | le plus bas gagne | entier −24 à 156 + « a fermé la manche » | un joueur ≥ 100 (50, 150, 200) | `skyjo.v1` |
 | **Tarot** | 3–5 | le plus haut gagne | contrat, bouts, points du preneur, poignée, petit au bout, chelem | 2 donnes par joueur (1, 3) | `tarot.v1` |
@@ -30,7 +32,7 @@ libellés y sont traduits dans les cinq langues de l'app.
 | **Yams** | 1–8 | le plus haut gagne | grille de 13 catégories | toutes les grilles remplies | `yams.v1` |
 
 Six moteurs impératifs (`skyjo`, `yams`, `belote`, `tarot`, `wizard`, `molkky`) plus le moteur
-générique `generic.sum.v1` : 14 jeux sur 20 se contentent de leur définition JSON, sans aucun
+générique `generic.sum.v1` : 16 jeux sur 22 se contentent de leur définition JSON, sans aucun
 code spécifique.
 
 Sauf mention contraire, une partie à seuil se termine **à la fin du tour de table** où le seuil
@@ -112,6 +114,20 @@ Belote classique, sans contrat chiffré :
 - Fin : un joueur atteint 66.
 - Sert de démonstration que deux jeux très différents partagent le même moteur.
 
+### Exploding Kittens et Secret Hitler — `generic.sum.v1`
+
+Ces deux jeux n'ont pas de points : on compte les **parties gagnées**, une « manche » de l'app
+valant une partie complète.
+
+- Exploding Kittens : le dernier joueur en lice entre 1, les autres 0. Jusqu'à 10 joueurs avec
+  l'édition Party Pack (5 avec le jeu de base).
+- Secret Hitler : chaque membre du camp vainqueur entre 1, les autres 0. Les camps changent à
+  chaque partie, d'où un classement individuel et non par équipes. Plusieurs joueurs peuvent
+  atteindre le seuil ensemble : ils partagent leur rang.
+- Fin : 3 victoires (variantes 1 et 5 ; 1 = une partie unique).
+- Le nombre de vainqueurs saisis n'est pas contrôlé, comme à la Pétanque.
+- L'app ne suit ni les rôles, ni les votes, ni les cartes : c'est le matériel du jeu.
+
 ### Tarot — `tarot.v1`
 
 Le calcul le plus dense du catalogue, et la raison d'être de la couche impérative.
@@ -175,7 +191,7 @@ manche, et le meilleur garde-fou contre une erreur de formule.
   `EndCheck` renvoie `.ended` sans passer par `.finalRound` — le cas qui justifie que les deux
   soient distincts dans l'énumération.
 
-### Les 14 jeux sur `generic.sum.v1`
+### Les 16 jeux sur `generic.sum.v1`
 
 Aucun code. Uniquement un JSON déclaratif qui fixe le sens du score, les bornes de saisie, la
 fin de partie et les libellés (voir la table en tête de document). Les jeux sans condition de

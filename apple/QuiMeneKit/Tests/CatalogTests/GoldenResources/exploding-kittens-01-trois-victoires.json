@@ -1,0 +1,105 @@
+{
+  "goldenId": "exploding-kittens-01-trois-victoires",
+  "description": "Un seul survivant par partie : le vainqueur entre 1, les autres 0. Alice atteint 3 victoires (limite >=) à la cinquième partie. Bob et Chloé, à une victoire chacun, partagent le rang 2.",
+  "gameId": "exploding-kittens",
+  "rulesVersion": 1,
+  "variants": {},
+  "participants": [
+    { "id": "p1", "name": "Alice", "seatIndex": 0 },
+    { "id": "p2", "name": "Bob", "seatIndex": 1 },
+    { "id": "p3", "name": "Chloé", "seatIndex": 2 }
+  ],
+  "rounds": [
+    {
+      "index": 0,
+      "inputs": [
+        { "participant": "p1", "rawValue": 1, "modifiers": [] },
+        { "participant": "p2", "rawValue": 0, "modifiers": [] },
+        { "participant": "p3", "rawValue": 0, "modifiers": [] }
+      ]
+    },
+    {
+      "index": 1,
+      "inputs": [
+        { "participant": "p1", "rawValue": 0, "modifiers": [] },
+        { "participant": "p2", "rawValue": 1, "modifiers": [] },
+        { "participant": "p3", "rawValue": 0, "modifiers": [] }
+      ]
+    },
+    {
+      "index": 2,
+      "inputs": [
+        { "participant": "p1", "rawValue": 1, "modifiers": [] },
+        { "participant": "p2", "rawValue": 0, "modifiers": [] },
+        { "participant": "p3", "rawValue": 0, "modifiers": [] }
+      ]
+    },
+    {
+      "index": 3,
+      "inputs": [
+        { "participant": "p1", "rawValue": 0, "modifiers": [] },
+        { "participant": "p2", "rawValue": 0, "modifiers": [] },
+        { "participant": "p3", "rawValue": 1, "modifiers": [] }
+      ]
+    },
+    {
+      "index": 4,
+      "inputs": [
+        { "participant": "p1", "rawValue": 1, "modifiers": [] },
+        { "participant": "p2", "rawValue": 0, "modifiers": [] },
+        { "participant": "p3", "rawValue": 0, "modifiers": [] }
+      ]
+    }
+  ],
+  "expected": {
+    "roundResults": [
+      {
+        "index": 0,
+        "computed": { "p1": 1, "p2": 0, "p3": 0 },
+        "cumulative": { "p1": 1, "p2": 0, "p3": 0 },
+        "doubled": [],
+        "status": "inProgress"
+      },
+      {
+        "index": 1,
+        "computed": { "p1": 0, "p2": 1, "p3": 0 },
+        "cumulative": { "p1": 1, "p2": 1, "p3": 0 },
+        "doubled": [],
+        "status": "inProgress"
+      },
+      {
+        "index": 2,
+        "computed": { "p1": 1, "p2": 0, "p3": 0 },
+        "cumulative": { "p1": 2, "p2": 1, "p3": 0 },
+        "doubled": [],
+        "status": "inProgress"
+      },
+      {
+        "index": 3,
+        "computed": { "p1": 0, "p2": 0, "p3": 1 },
+        "cumulative": { "p1": 2, "p2": 1, "p3": 1 },
+        "doubled": [],
+        "status": "inProgress"
+      },
+      {
+        "index": 4,
+        "computed": { "p1": 1, "p2": 0, "p3": 0 },
+        "cumulative": { "p1": 3, "p2": 1, "p3": 1 },
+        "doubled": [],
+        "status": "ended"
+      }
+    ],
+    "final": {
+      "status": "ended",
+      "reason": "scoreThreshold",
+      "standings": [
+        { "participant": "p1", "rank": 1, "score": 3 },
+        { "participant": "p2", "rank": 2, "score": 1, "sharedWith": [ "p3" ] },
+        { "participant": "p3", "rank": 2, "score": 1, "sharedWith": [ "p2" ] }
+      ]
+    },
+    "insights": [
+      { "id": "finalGap", "value": 2 }
+    ]
+  }
+}

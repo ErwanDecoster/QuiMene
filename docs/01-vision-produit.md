@@ -78,7 +78,7 @@ Onglet Jeux
 
 - Fiches joueurs : pseudo, avatar, couleur ; création, édition, archivage
 - Avatars : emoji et couleur dérivés du pseudo (défaut), ou photo de la photothèque
-- Catalogue de 20 jeux, dont un jeu libre (voir [05](05-catalogue-jeux.md))
+- Catalogue de 22 jeux, dont un jeu libre (voir [05](05-catalogue-jeux.md))
 - Partie tour par tour : saisie, correction, annulation, détection automatique de la fin
 - Sauvegarde automatique et reprise d'une partie interrompue
 - Écran de résultats avec statistiques et badges

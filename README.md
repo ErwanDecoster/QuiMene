@@ -17,7 +17,7 @@ Site : [quimene.vercel.app](https://quimene.vercel.app)
 
 ## Fonctionnalités
 
-- **20 jeux** avec leurs règles : Tarot, Belote, Rami, Yams, Skyjo, Mölkky, Wizard, 6 qui prend,
+- **22 jeux** avec leurs règles : Tarot, Belote, Rami, Yams, Skyjo, Mölkky, Wizard, 6 qui prend,
   Pétanque, Scrabble… et un jeu libre pour le reste ([catalogue](docs/05-catalogue-jeux.md)).
 - **Règles appliquées automatiquement** : doublement du Skyjo, contrats du Tarot, grille du Yams,
   équipes de la Belote, retour à 25 au Mölkky. Fin de partie détectée, dernière manche annulable.
@@ -138,7 +138,7 @@ Intégration continue : GitHub Actions pour Android et la cohérence de `spec/` 
 | 02 | [Architecture](docs/02-architecture.md) | Modules, dépendances, concurrence, flux de données |
 | 03 | [Modèle de données](docs/03-modele-de-donnees.md) | Persistance, contraintes CloudKit, conflits, migrations |
 | 04 | [Moteur de règles](docs/04-moteur-de-regles.md) | Types du domaine, `GameRules`, journal d'événements, cas Skyjo |
-| 05 | [Catalogue de jeux](docs/05-catalogue-jeux.md) | Les 20 jeux, leurs règles et fins de partie |
+| 05 | [Catalogue de jeux](docs/05-catalogue-jeux.md) | Les 22 jeux, leurs règles et fins de partie |
 | 06 | [Statistiques](docs/06-statistiques.md) | Faits marquants, badges, profils, classements |
 | 07 | [Charte graphique](docs/07-charte-graphique.md) | Source unique des tokens : couleurs, typographie, grille, logo, ton |
 | 08 | [Design system Apple](docs/08-design-system.md) | Implémentation SwiftUI de la charte |

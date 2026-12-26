@@ -28,7 +28,7 @@ monolithique parce que les dépendances entre cibles sont alors vérifiées à l
              ▼               ▼        ▼               ▼
       ┌────────────┐  ┌───────────┐ ┌──────────┐ ┌──────────────┐
       │   Store    │  │  Catalog  │ │   Sync   │ │ DesignSystem │
-      │ SwiftData  │  │  20 jeux  │ │ Supabase │ │   SwiftUI    │
+      │ SwiftData  │  │  22 jeux  │ │ Supabase │ │   SwiftUI    │
       └──────┬─────┘  └─────┬─────┘ └────┬─────┘ └──────────────┘
              └──────────────┼────────────┘
                             ▼
