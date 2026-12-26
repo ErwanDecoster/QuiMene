@@ -19,7 +19,7 @@ Punteggi di carte e giochi
 ### Texte promotionnel — 149/170
 
 ```text
-20 giochi con le loro regole, una partita seguita su più telefoni, iPhone e Android insieme. Nessun account, nessuna pubblicità, nessun tracciamento.
+22 giochi con le loro regole, una partita seguita su più telefoni, iPhone e Android insieme. Nessun account, nessuna pubblicità, nessun tracciamento.
 ```
 
 ### Mots-clés — 93/100
@@ -36,7 +36,7 @@ Il punteggio, senza carta né calcoli.
 Qui Mène ? tiene il foglio dei punti dei tuoi giochi da tavolo. Inserisci i punti della manche: le regole di ogni gioco fanno il resto e la classifica si legge a colpo d'occhio.
 
 LE REGOLE CONTANO PER TE
-• 20 giochi pronti: Tarot, Belote, Ramino, Yahtzee, Petanca, Skyjo, Flip 7, Prendi 6!, Mölkky, Scarabeo, Rummikub, Qwixx e altri.
+• 22 giochi pronti: Tarot, Belote, Ramino, Yahtzee, Petanca, Skyjo, Flip 7, Prendi 6!, Mölkky, Scarabeo, Rummikub, Qwixx e altri.
 • Il raddoppio di Skyjo, i contratti del Tarot, la scheda di Yahtzee, le squadre della Belote: ogni gioco applica le sue regole.
 • La fine della partita viene rilevata da sola e l'ultima manche si annulla con un tocco.
 • Punteggio libero per tutto il resto.
@@ -88,7 +88,7 @@ Il punteggio, senza carta né calcoli.
 Qui Mène ? tiene il foglio dei punti dei tuoi giochi da tavolo. Inserisci i punti della manche: le regole di ogni gioco fanno il resto e la classifica si legge a colpo d'occhio.
 
 LE REGOLE CONTANO PER TE
-• 20 giochi pronti: Tarot, Belote, Ramino, Yahtzee, Petanca, Skyjo, Flip 7, Prendi 6!, Mölkky, Scarabeo, Rummikub, Qwixx e altri.
+• 22 giochi pronti: Tarot, Belote, Ramino, Yahtzee, Petanca, Skyjo, Flip 7, Prendi 6!, Mölkky, Scarabeo, Rummikub, Qwixx e altri.
 • Il raddoppio di Skyjo, i contratti del Tarot, la scheda di Yahtzee, le squadre della Belote: ogni gioco applica le sue regole.
 • La fine della partita viene rilevata da sola e l'ultima manche si annulla con un tocco.
 • Punteggio libero per tutto il resto.
@@ -117,5 +117,5 @@ I nomi dei giochi citati appartengono ai rispettivi proprietari. Qui Mène ? no
 ### Notes de version — 148/500
 
 ```text
-Prima versione: 20 giochi con le loro regole, partite condivise tra Android e iPhone, podio e momenti salienti, cronologia e statistiche del gruppo.
+Prima versione: 22 giochi con le loro regole, partite condivise tra Android e iPhone, podio e momenti salienti, cronologia e statistiche del gruppo.
 ```

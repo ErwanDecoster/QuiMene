@@ -19,7 +19,7 @@ Tarot, Belote, Yams et plus
 ### Texte promotionnel — 137/170
 
 ```text
-20 jeux et leurs règles, une partie suivie sur plusieurs téléphones, iPhone et Android réunis. Sans compte, sans publicité, sans pistage.
+22 jeux et leurs règles, une partie suivie sur plusieurs téléphones, iPhone et Android réunis. Sans compte, sans publicité, sans pistage.
 ```
 
 ### Mots-clés — 89/100
@@ -36,7 +36,7 @@ Le score de la partie, sans papier ni calcul.
 Qui Mène ? tient la feuille de marque de vos jeux de société. Saisissez les scores de la manche : les règles de chaque jeu font le reste, et le classement se lit d'un coup d'œil.
 
 LES RÈGLES COMPTENT À VOTRE PLACE
-• 20 jeux prêts à jouer : Tarot, Belote, Rami, Yams, Pétanque, Skyjo, Flip 7, 6 qui prend, Mölkky, Scrabble, Rummikub, Qwixx et d'autres.
+• 22 jeux prêts à jouer : Tarot, Belote, Rami, Yams, Pétanque, Skyjo, Flip 7, 6 qui prend, Mölkky, Scrabble, Rummikub, Qwixx et d'autres.
 • Doublement du Skyjo, contrats du Tarot, grille du Yams, équipes de la Belote : chaque jeu applique ses propres règles.
 • La fin de partie est détectée toute seule, et la dernière manche s'annule en un geste.
 • Un jeu libre pour tout le reste.
@@ -88,7 +88,7 @@ Le score de la partie, sans papier ni calcul.
 Qui Mène ? tient la feuille de marque de vos jeux de société. Saisissez les scores de la manche : les règles de chaque jeu font le reste, et le classement se lit d'un coup d'œil.
 
 LES RÈGLES COMPTENT À VOTRE PLACE
-• 20 jeux prêts à jouer : Tarot, Belote, Rami, Yams, Pétanque, Skyjo, Flip 7, 6 qui prend, Mölkky, Scrabble, Rummikub, Qwixx et d'autres.
+• 22 jeux prêts à jouer : Tarot, Belote, Rami, Yams, Pétanque, Skyjo, Flip 7, 6 qui prend, Mölkky, Scrabble, Rummikub, Qwixx et d'autres.
 • Doublement du Skyjo, contrats du Tarot, grille du Yams, équipes de la Belote : chaque jeu applique ses propres règles.
 • La fin de partie est détectée toute seule, et la dernière manche s'annule en un geste.
 • Un jeu libre pour tout le reste.
@@ -117,5 +117,5 @@ Les noms de jeux cités appartiennent à leurs propriétaires respectifs. Qui M�
 ### Notes de version — 162/500
 
 ```text
-Première version : 20 jeux et leurs règles, parties partagées entre téléphones Android et iPhone, podium et faits marquants, historique et statistiques du groupe.
+Première version : 22 jeux et leurs règles, parties partagées entre téléphones Android et iPhone, podium et faits marquants, historique et statistiques du groupe.
 ```

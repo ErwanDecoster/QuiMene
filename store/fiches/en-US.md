@@ -19,7 +19,7 @@ Scores for card & board games
 ### Texte promotionnel — 134/170
 
 ```text
-20 games with their rules built in, one game followed on several phones, iPhone and Android together. No account, no ads, no tracking.
+22 games with their rules built in, one game followed on several phones, iPhone and Android together. No account, no ads, no tracking.
 ```
 
 ### Mots-clés — 99/100
@@ -36,7 +36,7 @@ Scores without paper or math.
 Qui Mène ? keeps the score sheet for your card and board games. Enter the round's scores, each game's rules do the rest, and the standings read at a glance.
 
 THE RULES DO THE COUNTING
-• 20 games ready to play: French Tarot, Belote, Rummy, Yahtzee, Pétanque, Skyjo, Flip 7, 6 Nimmt!, Mölkky, Scrabble, Rummikub, Qwixx and more.
+• 22 games ready to play: French Tarot, Belote, Rummy, Yahtzee, Pétanque, Skyjo, Flip 7, 6 Nimmt!, Mölkky, Scrabble, Rummikub, Qwixx and more.
 • Skyjo's doubling, Tarot contracts, the Yahtzee sheet, Belote teams: each game applies its own rules.
 • The end of the game is detected automatically, and the last round can be undone in one tap.
 • Free scoring for everything else.
@@ -88,7 +88,7 @@ Scores without paper or math.
 Qui Mène ? keeps the score sheet for your card and board games. Enter the round's scores, each game's rules do the rest, and the standings read at a glance.
 
 THE RULES DO THE COUNTING
-• 20 games ready to play: French Tarot, Belote, Rummy, Yahtzee, Pétanque, Skyjo, Flip 7, 6 Nimmt!, Mölkky, Scrabble, Rummikub, Qwixx and more.
+• 22 games ready to play: French Tarot, Belote, Rummy, Yahtzee, Pétanque, Skyjo, Flip 7, 6 Nimmt!, Mölkky, Scrabble, Rummikub, Qwixx and more.
 • Skyjo's doubling, Tarot contracts, the Yahtzee sheet, Belote teams: each game applies its own rules.
 • The end of the game is detected automatically, and the last round can be undone in one tap.
 • Free scoring for everything else.
@@ -117,5 +117,5 @@ Game names mentioned belong to their respective owners. Qui Mène ? is not affi
 ### Notes de version — 137/500
 
 ```text
-First release: 20 games with their rules, games shared between Android and iPhone, podium and highlights, your group's history and stats.
+First release: 22 games with their rules, games shared between Android and iPhone, podium and highlights, your group's history and stats.
 ```

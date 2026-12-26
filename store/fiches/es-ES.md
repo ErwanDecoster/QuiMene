@@ -19,7 +19,7 @@ Puntos de juegos de mesa
 ### Texte promotionnel — 132/170
 
 ```text
-20 juegos con sus reglas, una partida seguida en varios teléfonos, iPhone y Android juntos. Sin cuenta, sin publicidad, sin rastreo.
+22 juegos con sus reglas, una partida seguida en varios teléfonos, iPhone y Android juntos. Sin cuenta, sin publicidad, sin rastreo.
 ```
 
 ### Mots-clés — 96/100
@@ -36,7 +36,7 @@ La puntuación, sin papel ni cuentas.
 Qui Mène ? lleva la hoja de puntuación de tus juegos de mesa. Introduce los puntos de la manga: las reglas de cada juego hacen el resto y la clasificación se lee de un vistazo.
 
 LAS REGLAS CUENTAN POR TI
-• 20 juegos listos para jugar: Tarot, Belote, Rummy, Yahtzee, Petanca, Skyjo, Flip 7, ¡Toma 6!, Mölkky, Scrabble, Rummikub, Qwixx y más.
+• 22 juegos listos para jugar: Tarot, Belote, Rummy, Yahtzee, Petanca, Skyjo, Flip 7, ¡Toma 6!, Mölkky, Scrabble, Rummikub, Qwixx y más.
 • El doble del Skyjo, los contratos del Tarot, la hoja del Yahtzee, los equipos de la Belote: cada juego aplica sus propias reglas.
 • El final de la partida se detecta solo y la última manga se deshace con un toque.
 • Puntuación libre para todo lo demás.
@@ -88,7 +88,7 @@ La puntuación, sin papel ni cuentas.
 Qui Mène ? lleva la hoja de puntuación de tus juegos de mesa. Introduce los puntos de la manga: las reglas de cada juego hacen el resto y la clasificación se lee de un vistazo.
 
 LAS REGLAS CUENTAN POR TI
-• 20 juegos listos para jugar: Tarot, Belote, Rummy, Yahtzee, Petanca, Skyjo, Flip 7, ¡Toma 6!, Mölkky, Scrabble, Rummikub, Qwixx y más.
+• 22 juegos listos para jugar: Tarot, Belote, Rummy, Yahtzee, Petanca, Skyjo, Flip 7, ¡Toma 6!, Mölkky, Scrabble, Rummikub, Qwixx y más.
 • El doble del Skyjo, los contratos del Tarot, la hoja del Yahtzee, los equipos de la Belote: cada juego aplica sus propias reglas.
 • El final de la partida se detecta solo y la última manga se deshace con un toque.
 • Puntuación libre para todo lo demás.
@@ -117,5 +117,5 @@ Los nombres de juegos citados pertenecen a sus respectivos propietarios. Qui Mè
 ### Notes de version — 152/500
 
 ```text
-Primera versión: 20 juegos con sus reglas, partidas compartidas entre Android e iPhone, podio y momentos destacados, historial y estadísticas del grupo.
+Primera versión: 22 juegos con sus reglas, partidas compartidas entre Android e iPhone, podio y momentos destacados, historial y estadísticas del grupo.
 ```

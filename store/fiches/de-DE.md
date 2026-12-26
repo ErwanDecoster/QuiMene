@@ -19,7 +19,7 @@ Spielstand für Karten & Würfel
 ### Texte promotionnel — 126/170
 
 ```text
-20 Spiele samt Regeln, eine Partie auf mehreren Handys, iPhone und Android gemeinsam. Ohne Konto, ohne Werbung, ohne Tracking.
+22 Spiele samt Regeln, eine Partie auf mehreren Handys, iPhone und Android gemeinsam. Ohne Konto, ohne Werbung, ohne Tracking.
 ```
 
 ### Mots-clés — 96/100
@@ -36,7 +36,7 @@ Punkte zählen ohne Zettel und Rechnen.
 Qui Mène ? führt den Spielblock für eure Karten- und Brettspiele. Punkte der Runde eintragen, die Regeln jedes Spiels erledigen den Rest, und der Spielstand ist auf einen Blick klar.
 
 DIE REGELN ZÄHLEN FÜR EUCH
-• 20 Spiele startklar: Tarot, Belote, Rommé, Kniffel, Pétanque, Skyjo, Flip 7, 6 nimmt!, Mölkky, Scrabble, Rummikub, Qwixx und mehr.
+• 22 Spiele startklar: Tarot, Belote, Rommé, Kniffel, Pétanque, Skyjo, Flip 7, 6 nimmt!, Mölkky, Scrabble, Rummikub, Qwixx und mehr.
 • Die Verdopplung bei Skyjo, die Ansagen beim Tarot, der Kniffel-Block, die Teams bei Belote: Jedes Spiel wendet seine eigenen Regeln an.
 • Das Spielende wird automatisch erkannt, die letzte Runde lässt sich mit einem Tipp zurücknehmen.
 • Freie Zählung für alles andere.
@@ -88,7 +88,7 @@ Punkte zählen ohne Zettel und Rechnen.
 Qui Mène ? führt den Spielblock für eure Karten- und Brettspiele. Punkte der Runde eintragen, die Regeln jedes Spiels erledigen den Rest, und der Spielstand ist auf einen Blick klar.
 
 DIE REGELN ZÄHLEN FÜR EUCH
-• 20 Spiele startklar: Tarot, Belote, Rommé, Kniffel, Pétanque, Skyjo, Flip 7, 6 nimmt!, Mölkky, Scrabble, Rummikub, Qwixx und mehr.
+• 22 Spiele startklar: Tarot, Belote, Rommé, Kniffel, Pétanque, Skyjo, Flip 7, 6 nimmt!, Mölkky, Scrabble, Rummikub, Qwixx und mehr.
 • Die Verdopplung bei Skyjo, die Ansagen beim Tarot, der Kniffel-Block, die Teams bei Belote: Jedes Spiel wendet seine eigenen Regeln an.
 • Das Spielende wird automatisch erkannt, die letzte Runde lässt sich mit einem Tipp zurücknehmen.
 • Freie Zählung für alles andere.
@@ -117,5 +117,5 @@ Die genannten Spielnamen gehören ihren jeweiligen Inhabern. Qui Mène ? ist mi
 ### Notes de version — 140/500
 
 ```text
-Erste Version: 20 Spiele samt Regeln, Partien zwischen Android und iPhone teilen, Podium und Highlights, Verlauf und Statistiken der Gruppe.
+Erste Version: 22 Spiele samt Regeln, Partien zwischen Android und iPhone teilen, Podium und Highlights, Verlauf und Statistiken der Gruppe.
 ```
