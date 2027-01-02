@@ -21,11 +21,13 @@ if (!input || !output) {
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-// Formats exigés par chaque store. App Store : tailles exactes des captures iPhone 6,9" et
-// iPad 13". Play Store : 9:16, le format que la Play Console met en avant, pour les trois
+// Formats de chaque store. App Store : iPhone 6,3" et iPad 13" obligatoires, iPhone 6,9"
+// facultatif ; le 6,3" réutilise les captures 6,9" (`source`), de mêmes proportions. Play Store : 9:16, le format que la Play Console met en avant, pour les trois
 // appareils. Les échelles sont des fractions de la largeur de la slide.
 const FORMATS = [
   { store: 'app-store', device: 'iphone-6.9', platform: 'ios', frame: 'iphone', width: 1320, height: 2868,
+    titleScale: 0.08, subtitleScale: 0.038, textWidth: 0.86, deviceScale: 0.8 },
+  { store: 'app-store', device: 'iphone-6.3', source: 'iphone-6.9', platform: 'ios', frame: 'iphone', width: 1206, height: 2622,
     titleScale: 0.08, subtitleScale: 0.038, textWidth: 0.86, deviceScale: 0.8 },
   { store: 'app-store', device: 'ipad-13', platform: 'ios', frame: 'ipad', width: 2064, height: 2752,
     titleScale: 0.056, subtitleScale: 0.027, textWidth: 0.74, deviceScale: 0.9 },
@@ -125,7 +127,7 @@ try {
       width: format.width, height: format.height, deviceScaleFactor: 1, mobile: false,
     });
     for (const locale of readdirSync(storeDir).filter((name) => !name.startsWith('.')).sort()) {
-      const sourceDir = path.join(storeDir, locale, format.device);
+      const sourceDir = path.join(storeDir, locale, format.source ?? format.device);
       if (!existsSync(sourceDir)) continue;
       const texts = captions[locale];
       if (!texts) throw new Error(`Aucune légende pour ${locale} dans captions.json`);

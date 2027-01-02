@@ -25,7 +25,8 @@ LOCALES="${LOCALES:-fr-FR,en-US,es-ES,de-DE,it-IT}"
 OUTPUT="${OUTPUT:-$ROOT/store-screenshots}"
 WORK="$ROOT/store-screenshots/.work"
 
-# Formats exigés par App Store Connect : iPhone 6,9" (1320 × 2868) et iPad 13" (2064 × 2752).
+# Captures pour App Store Connect : iPhone 6,9" (1320 × 2868) et iPad 13" (2064 × 2752).
+# L'iPhone 6,3", obligatoire, est tiré des captures 6,9" par store/slides/render.mjs.
 IOS_DEVICES=(
     "iphone-6.9|com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max"
     "ipad-13|com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB"
